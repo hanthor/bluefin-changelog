@@ -495,7 +495,10 @@ def find_release_for_date(releases, date_str, variant):
         for r in releases:
             if r["tag_name"] == target:
                 return r
-        dt = datetime.strptime(date_str, "%Y-%m-%d")
+        try:
+            dt = datetime.strptime(date_str, "%Y-%m-%d")
+        except ValueError:
+            return None
         for delta in [1, -1, 2, -2, 3, -3, 4, -4]:
             candidate = "lts." + (dt + timedelta(days=delta)).strftime("%Y%m%d")
             for r in releases:
@@ -506,7 +509,10 @@ def find_release_for_date(releases, date_str, variant):
         for r in releases:
             if r["tag_name"].startswith(date_str):
                 return r
-        dt = datetime.strptime(date_str, "%Y-%m-%d")
+        try:
+            dt = datetime.strptime(date_str, "%Y-%m-%d")
+        except ValueError:
+            return None
         for delta in [1, -1, 2, -2, 3, -3, 4, -4]:
             candidate = (dt + timedelta(days=delta)).strftime("%Y-%m-%d")
             for r in releases:
